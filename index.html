@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!--Partie HTML-->
+     <form onsubmit="Verifier(event)" class="number">
+        <h1>Calculatrice</h1>
+        <label for="Number1">Nombre 1</label>
+        <input type="text" id="Number1" placeholder="Entrer un nombre" required> <br>
+        <span class="error" id="error1"></span>
+
+        <label for="Number2">Nombre 2</label>
+        <input type="text" id="Number2" placeholder="Entrer un nombre" required> <br>
+        <span class="error" id="error2"></span>
+
+        <button type="submit">Calculer</button>
+     </form> 
+    <div id="resultat"></div>
+
+    <!-- Partie JAVASRIPT-->
+    <script>
+      function Verifier(event) {
+        event.preventDefault(); // Empêchement du rechargement de la page
+        let Number1 = parseFloat(document.getElementById("Number1").value);
+        let Number2 = parseFloat(document.getElementById("Number2").value);
+        let resultat = document.getElementById("resultat");
+
+        if (isNaN(Number1) || isNaN(Number2)) { // Envoie un message d'erreur dans le cas ou l'utisateur ne saisie pas les valeurs souhaitées
+            resultat.innerHTML = "<p class='error'>Veuillez saisir des nombres valides.</p>";
+            return;
+        }
+        let somme = Number1 + Number2;
+        let soustraction = Number1 - Number2;
+        let multiplication = Number1 * Number2;
+        let division = Number2 !== 0 ? (Number1 / Number2) : "Erreur : division par zéro impossible"; //Gestion de la division par zéro
+
+        //Affichage des résultats
+        resultat.innerHTML = `
+           <h4> Les résultats du calcul : </h4>
+           <ul>
+            <p>La somme est : ${somme}</p>
+            <p>La différence est : ${soustraction}</p>
+            <p>Le produit est : ${multiplication}</p>
+            <p>Le quotient est : ${division}</p>
+           </ul> 
+        `;
+      }
+    </script>
+</body>
+ 
+</html>
